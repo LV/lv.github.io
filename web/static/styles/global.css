@@ -94,7 +94,7 @@ hr {
 }
 
 blockquote {
-    border-left: 10px solid var(--nav-background-color);
+    border-left: 10px solid var(--blockquote-border-color);
     margin: 1.5em 0 1em 0.5em;
     padding: 0.5em 10px;
     quotes: "\201C""\201D""\2018""\2019";

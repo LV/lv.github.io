@@ -13,9 +13,6 @@
 
     --link-color: darkblue;
 
-    --nav-separator-color: aquamarine;
-    --nav-background-color: hsl(160, 100%, 98%);
-
     --border-color: black;
 
     --code-text-color: var(--text-color);
@@ -23,4 +20,6 @@
 
     --panel-title-color: black;
     --panel-title-color-bg: cornsilk;
+
+    --blockquote-border-color: hsl(160, 100%, 98%);
 }

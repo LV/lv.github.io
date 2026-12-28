@@ -16,14 +16,6 @@ header nav ul {
 header nav li {
     display: inline-block;
     padding: 0.5em 0.7em;
-    border: none;
-    background-color: var(--nav-background-color);
-    border-left: 2px solid var(--nav-separator-color);
-    border-bottom: 2px solid var(--background-color);
-}
-
-header nav li:hover, header nav li:has(a[aria-current]) {
-    filter: brightness(1.03);
 }
 
 header nav li a {
@@ -31,5 +23,10 @@ header nav li a {
 }
 
 header nav li a[aria-current] {
+    font-weight: bold;
     text-decoration: none;
+}
+
+header nav li a[aria-current]:hover {
+    color: inherit;
 }
