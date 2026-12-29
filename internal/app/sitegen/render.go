@@ -6,18 +6,28 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"time"
 
 	"github.com/LV/lv.github.io/internal/pkg/site"
 )
+
+// writing summarizes a single post for listing on the writings index page.
+type writing struct {
+	Title string
+	URL   string
+	Date  time.Time
+}
 
 // pageData holds the values a page fills into the layout.
 type pageData struct {
 	Title       string // page name shown after "LV - " in <title>; empty for just "LV"
 	Description string // <meta name="description">: the snippet search engines show under the title
 	CurrentNav  string
-	Math        bool // load KaTeX on pages that contain LaTeX math
-	Code        bool // load Highlight.js on pages that contain code blocks
-	Mermaid     bool // load Mermaid on pages that contain diagrams
+	Date        time.Time // publication date for writings
+	Writings    []writing // posts shown on the writings index page
+	Math        bool      // load KaTeX on pages that contain LaTeX math
+	Code        bool      // load Highlight.js on pages that contain code blocks
+	Mermaid     bool      // load Mermaid on pages that contain diagrams
 }
 
 // parseBaseLayout returns the base layout from fsys, parsed with funcs
