@@ -16,6 +16,7 @@ type pageData struct {
 	Description string // <meta name="description">: the snippet search engines show under the title
 	CurrentNav  string
 	Math        bool // load KaTeX on pages that contain LaTeX math
+	Code        bool // load Highlight.js on pages that contain code blocks
 }
 
 // parseBaseLayout returns the base layout from fsys, parsed with funcs

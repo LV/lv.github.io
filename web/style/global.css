@@ -70,7 +70,8 @@ pre {
     overflow-x: auto;
 }
 
-pre code {
+pre code,
+body pre code.hljs {
     padding: 0;
     background: none;
 }
