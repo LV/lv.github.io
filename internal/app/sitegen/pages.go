@@ -1,5 +1,17 @@
 package sitegen
 
+import (
+	"cmp"
+	"slices"
+	"strings"
+	"time"
+)
+
+const (
+	writingsPrefix    = "writings/"
+	writingsIndexPath = writingsPrefix + "index.html"
+)
+
 // page pairs a template under site.DirPage with the data it renders with.
 type page struct {
 	path string
@@ -17,11 +29,42 @@ var pages = []page{
 		},
 	},
 	{
-		path: "writings/index.html",
+		path: writingsIndexPath,
 		data: pageData{
 			Title:       "Writings",
 			Description: "Thoughts and Experiments",
 			CurrentNav:  "writings",
 		},
 	},
+}
+
+func date(year int, month time.Month, day int) time.Time {
+	return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+}
+
+// pageURL turns a template path relative to site.DirPage into its site URL.
+func pageURL(rel string) string {
+	return "/" + strings.TrimSuffix(rel, "index.html")
+}
+
+// writingsIndex returns all writing pages from ps, ordered newest first.
+func writingsIndex(ps []page) []writing {
+	var list []writing
+	for _, p := range ps {
+		if !strings.HasPrefix(p.path, writingsPrefix) || p.path == writingsIndexPath {
+			continue
+		}
+		list = append(list, writing{
+			Title: p.data.Title,
+			URL:   pageURL(p.path),
+			Date:  p.data.Date,
+		})
+	}
+	slices.SortFunc(list, func(a, b writing) int {
+		if c := b.Date.Compare(a.Date); c != 0 {
+			return c
+		}
+		return cmp.Compare(a.URL, b.URL)
+	})
+	return list
 }

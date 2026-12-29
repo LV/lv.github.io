@@ -30,8 +30,13 @@ func Build(fsys fs.FS, outDir string, now time.Time) error {
 	if err != nil {
 		return err
 	}
+	writings := writingsIndex(pages)
 	for _, p := range pages {
-		if err := renderPage(layout, fsys, outDir, p.path, p.data); err != nil {
+		data := p.data
+		if p.path == writingsIndexPath {
+			data.Writings = writings
+		}
+		if err := renderPage(layout, fsys, outDir, p.path, data); err != nil {
 			return err
 		}
 	}
