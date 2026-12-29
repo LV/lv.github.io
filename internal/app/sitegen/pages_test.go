@@ -24,6 +24,25 @@ func TestPageURL(t *testing.T) {
 	}
 }
 
+func TestIsWriting(t *testing.T) {
+	tests := []struct {
+		rel  string
+		want bool
+	}{
+		{"index.html", false},
+		{"404.html", false},
+		{"writings/index.html", false},
+		{"writings/test/index.html", true},
+		{"writings/note.html", true},
+	}
+
+	for _, tt := range tests {
+		if got := isWriting(tt.rel); got != tt.want {
+			t.Errorf("isWriting(%q) = %v, want %v", tt.rel, got, tt.want)
+		}
+	}
+}
+
 func TestWritingsIndex(t *testing.T) {
 	input := []page{
 		{path: "index.html", data: pageData{Title: "Home"}},
