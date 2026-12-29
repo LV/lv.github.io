@@ -19,7 +19,8 @@ The site is built by a small custom static site generator written in Go, using o
 - `internal/site` — paths shared by both programs
 - `web/template/layout` — the layout every page is rendered into
 - `web/template/page` — one template per page; each path mirrors its output path in `_site/`
-- `web/static` — CSS, images, and other files written into `_site/` unchanged
+- `web/style` — CSS stylesheets inlined into `<head>` at build time
+- `web/static` — images and other files written into `_site/` unchanged
 - `drafts` — unpublished writing
 
 ## Deployment

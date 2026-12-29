@@ -13,13 +13,14 @@ import (
 
 func TestRenderPage(t *testing.T) {
 	fsys := fstest.MapFS{
-		path.Join(site.DirLayout, "base.html"): {Data: []byte(`<title>{{.Title}}</title>{{template "content" .}} {{year}}`)},
+		path.Join(site.DirLayout, "base.html"): {Data: []byte(`<style>{{style "a.css"}}</style><title>{{.Title}}</title>{{template "content" .}} {{year}}`)},
+		path.Join(site.DirStyle, "a.css"):      {Data: []byte(`body { color: black; }`)},
 		path.Join(site.DirPage, "a.html"):      {Data: []byte(`{{define "content"}}A{{end}}`)},
 		path.Join(site.DirPage, "sub/b.html"):  {Data: []byte(`{{define "content"}}B{{end}}`)},
 	}
 	now := time.Date(2030, time.June, 1, 0, 0, 0, 0, time.UTC)
 
-	layout, err := parseBaseLayout(fsys, templateFuncs(now))
+	layout, err := parseBaseLayout(fsys, templateFuncs(fsys, now))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -30,8 +31,8 @@ func TestRenderPage(t *testing.T) {
 		data pageData
 		want string
 	}{
-		{"a.html", pageData{Title: "One"}, "<title>One</title>A 2030"},
-		{"sub/b.html", pageData{Title: "Two"}, "<title>Two</title>B 2030"},
+		{"a.html", pageData{Title: "One"}, "<style>body { color: black; }</style><title>One</title>A 2030"},
+		{"sub/b.html", pageData{Title: "Two"}, "<style>body { color: black; }</style><title>Two</title>B 2030"},
 	}
 
 	// Render every page from the same layout first, then check them, so a page

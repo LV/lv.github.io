@@ -26,7 +26,7 @@ func Build(fsys fs.FS, outDir string, now time.Time) error {
 	if err := os.MkdirAll(outDir, permDir); err != nil {
 		return err
 	}
-	layout, err := parseBaseLayout(fsys, templateFuncs(now))
+	layout, err := parseBaseLayout(fsys, templateFuncs(fsys, now))
 	if err != nil {
 		return err
 	}

@@ -2,12 +2,17 @@ package sitegen
 
 import (
 	"html/template"
+	"io/fs"
+	"path"
 	"time"
+
+	"github.com/LV/lv.github.io/internal/pkg/site"
 )
 
 // templateFuncs returns the functions every template can call. They all read
-// the same now, so every page in one build agrees on the date.
-func templateFuncs(now time.Time) template.FuncMap {
+// from fsys and see the same now, so every page in one build agrees on the
+// date and styles.
+func templateFuncs(fsys fs.FS, now time.Time) template.FuncMap {
 	return template.FuncMap{
 		"year": func() int { return now.Year() },
 
@@ -18,6 +23,16 @@ func templateFuncs(now time.Time) template.FuncMap {
 				return 0, err
 			}
 			return yearsBetween(t, now), nil
+		},
+
+		// style reads a stylesheet under site.DirStyle and returns it as
+		// trusted CSS for inlining inside a <style> tag.
+		"style": func(name string) (template.CSS, error) {
+			data, err := fs.ReadFile(fsys, path.Join(site.DirStyle, name))
+			if err != nil {
+				return "", err
+			}
+			return template.CSS(data), nil
 		},
 	}
 }

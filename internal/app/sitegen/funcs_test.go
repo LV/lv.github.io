@@ -1,8 +1,13 @@
 package sitegen
 
 import (
+	"html/template"
+	"path"
 	"testing"
+	"testing/fstest"
 	"time"
+
+	"github.com/LV/lv.github.io/internal/pkg/site"
 )
 
 func TestYearsBetween(t *testing.T) {
@@ -40,7 +45,7 @@ func mustParse(t *testing.T, ts string) time.Time {
 
 func TestYearsSince(t *testing.T) {
 	now := mustParse(t, "2026-11-11T00:00:00Z")
-	yearsSince, ok := templateFuncs(now)["yearsSince"].(func(string) (int, error))
+	yearsSince, ok := templateFuncs(fstest.MapFS{}, now)["yearsSince"].(func(string) (int, error))
 	if !ok {
 		t.Fatal("templateFuncs has no yearsSince of type func(string) (int, error)")
 	}
@@ -50,5 +55,23 @@ func TestYearsSince(t *testing.T) {
 	}
 	if _, err := yearsSince("1998-12-04 15:12"); err == nil {
 		t.Error("yearsSince(malformed) returned no error")
+	}
+}
+
+func TestStyle(t *testing.T) {
+	fsys := fstest.MapFS{
+		path.Join(site.DirStyle, "reset.css"): {Data: []byte("body { margin: 0; }")},
+	}
+	style, ok := templateFuncs(fsys, time.Time{})["style"].(func(string) (template.CSS, error))
+	if !ok {
+		t.Fatal("templateFuncs has no style of type func(string) (template.CSS, error)")
+	}
+
+	got, err := style("reset.css")
+	if err != nil || got != "body { margin: 0; }" {
+		t.Errorf("style(reset.css) = %q, %v; want %q, nil", got, err, "body { margin: 0; }")
+	}
+	if _, err := style("missing.css"); err == nil {
+		t.Error("style(missing.css) returned no error")
 	}
 }
