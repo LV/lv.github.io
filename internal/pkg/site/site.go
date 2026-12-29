@@ -5,5 +5,6 @@ const (
 	DirOut    = "_site"
 	DirLayout = "web/template/layout"
 	DirPage   = "web/template/page"
+	DirStyle  = "web/style"
 	DirStatic = "web/static"
 )
