@@ -54,11 +54,16 @@ func pageURL(rel string) string {
 	return "/" + strings.TrimSuffix(rel, "index.html")
 }
 
+// isWriting reports whether rel is a writing post page under site.DirPage.
+func isWriting(rel string) bool {
+	return strings.HasPrefix(rel, writingsPrefix) && rel != writingsIndexPath
+}
+
 // writingsIndex returns all writing pages from ps, ordered newest first.
 func writingsIndex(ps []page) []writing {
 	var list []writing
 	for _, p := range ps {
-		if !strings.HasPrefix(p.path, writingsPrefix) || p.path == writingsIndexPath {
+		if !isWriting(p.path) {
 			continue
 		}
 		list = append(list, writing{

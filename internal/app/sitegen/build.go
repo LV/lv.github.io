@@ -36,6 +36,9 @@ func Build(fsys fs.FS, outDir string, now time.Time) error {
 		if p.path == writingsIndexPath {
 			data.Writings = writings
 		}
+		if isWriting(p.path) {
+			data.Post = true
+		}
 		if err := renderPage(layout, fsys, outDir, p.path, data); err != nil {
 			return err
 		}

@@ -25,6 +25,7 @@ type pageData struct {
 	CurrentNav  string
 	Date        time.Time // publication date for writings
 	Writings    []writing // posts shown on the writings index page
+	Post        bool      // inline post-only CSS on writing pages
 	Math        bool      // load KaTeX on pages that contain LaTeX math
 	Code        bool      // load Highlight.js on pages that contain code blocks
 	Mermaid     bool      // load Mermaid on pages that contain diagrams
