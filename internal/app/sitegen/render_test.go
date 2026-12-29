@@ -13,7 +13,7 @@ import (
 
 func TestRenderPage(t *testing.T) {
 	fsys := fstest.MapFS{
-		path.Join(site.DirLayout, "base.html"): {Data: []byte(`<style>{{style "a.css"}}</style><title>{{.Title}}</title>{{template "content" .}} {{year}}`)},
+		path.Join(site.DirLayout, "base.html"): {Data: []byte(`<style>{{style "a.css"}}</style><title>{{.Title}}</title>{{if .Math}}M{{end}}{{template "content" .}} {{year}}`)},
 		path.Join(site.DirStyle, "a.css"):      {Data: []byte(`body { color: black; }`)},
 		path.Join(site.DirPage, "a.html"):      {Data: []byte(`{{define "content"}}A{{end}}`)},
 		path.Join(site.DirPage, "sub/b.html"):  {Data: []byte(`{{define "content"}}B{{end}}`)},
@@ -32,7 +32,7 @@ func TestRenderPage(t *testing.T) {
 		want string
 	}{
 		{"a.html", pageData{Title: "One"}, "<style>body { color: black; }</style><title>One</title>A 2030"},
-		{"sub/b.html", pageData{Title: "Two"}, "<style>body { color: black; }</style><title>Two</title>B 2030"},
+		{"sub/b.html", pageData{Title: "Two", Math: true}, "<style>body { color: black; }</style><title>Two</title>MB 2030"},
 	}
 
 	// Render every page from the same layout first, then check them, so a page

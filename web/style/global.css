@@ -151,3 +151,8 @@ figcaption {
     font-size: 0.9rem;
     margin-top: 0.5em;
 }
+
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+}

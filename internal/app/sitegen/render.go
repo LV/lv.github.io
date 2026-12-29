@@ -15,6 +15,7 @@ type pageData struct {
 	Title       string // page name shown after "LV - " in <title>; empty for just "LV"
 	Description string // <meta name="description">: the snippet search engines show under the title
 	CurrentNav  string
+	Math        bool // load KaTeX on pages that contain LaTeX math
 }
 
 // parseBaseLayout returns the base layout from fsys, parsed with funcs
