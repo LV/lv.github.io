@@ -16,7 +16,7 @@
     --border-color: black;
 
     --code-text-color: var(--text-color);
-    --code-text-color-bg: inherit;
+    --code-text-color-bg: hsl(0, 0%, 96%);
 
     --panel-title-color: black;
     --panel-title-color-bg: cornsilk;

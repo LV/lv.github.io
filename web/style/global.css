@@ -58,6 +58,18 @@ code {
     font-size: var(--font-system-code-size);
 }
 
+pre {
+    background-color: var(--code-text-color-bg);
+    padding: 1em;
+    margin: 1em 0;
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+    background: none;
+}
+
 iframe {
     display: block;
     width: 100%;
