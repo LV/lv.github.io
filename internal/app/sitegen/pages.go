@@ -67,9 +67,10 @@ func writingsIndex(ps []page) []writing {
 			continue
 		}
 		list = append(list, writing{
-			Title: p.data.Title,
-			URL:   pageURL(p.path),
-			Date:  p.data.Date,
+			Title:       p.data.Title,
+			Description: p.data.Description,
+			URL:         pageURL(p.path),
+			Date:        p.data.Date,
 		})
 	}
 	slices.SortFunc(list, func(a, b writing) int {
