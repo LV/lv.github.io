@@ -17,6 +17,7 @@ type pageData struct {
 	CurrentNav  string
 	Math        bool // load KaTeX on pages that contain LaTeX math
 	Code        bool // load Highlight.js on pages that contain code blocks
+	Mermaid     bool // load Mermaid on pages that contain diagrams
 }
 
 // parseBaseLayout returns the base layout from fsys, parsed with funcs

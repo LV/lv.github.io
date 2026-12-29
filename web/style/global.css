@@ -157,3 +157,9 @@ figcaption {
     overflow-x: auto;
     overflow-y: hidden;
 }
+
+pre.mermaid {
+    background: none;
+    padding: 0;
+    text-align: center;
+}
