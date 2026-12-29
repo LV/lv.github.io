@@ -36,6 +36,13 @@ var pages = []page{
 			CurrentNav:  "writings",
 		},
 	},
+	{
+		path: "404.html",
+		data: pageData{
+			Title:       "404",
+			Description: "Page not found",
+		},
+	},
 }
 
 func date(year int, month time.Month, day int) time.Time {
