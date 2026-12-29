@@ -11,11 +11,12 @@ import (
 	"github.com/LV/lv.github.io/internal/pkg/site"
 )
 
-// writing summarizes a single post for listing on the writings index page.
+// writing summarizes a single post for listing on the writings index and Atom feed.
 type writing struct {
-	Title string
-	URL   string
-	Date  time.Time
+	Title       string
+	Description string
+	URL         string
+	Date        time.Time
 }
 
 // pageData holds the values a page fills into the layout.

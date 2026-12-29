@@ -43,6 +43,9 @@ func Build(fsys fs.FS, outDir string, now time.Time) error {
 			return err
 		}
 	}
+	if err := writeFeed(outDir, writings, now); err != nil {
+		return err
+	}
 	return writeStatic(fsys, outDir)
 }
 
