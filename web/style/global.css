@@ -163,3 +163,23 @@ pre.mermaid {
     padding: 0;
     text-align: center;
 }
+
+ul.writings {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0;
+}
+
+ul.writings li {
+    display: flex;
+    gap: 1em;
+    align-items: baseline;
+    margin-bottom: 0.5em;
+}
+
+ul.writings time {
+    color: var(--text-color-mute);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
