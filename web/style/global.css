@@ -7,7 +7,6 @@ html {
 
 body {
     font-family: var(--font-system);
-    font-weight: normal;
     margin: 1.5em;
 }
 
@@ -15,7 +14,7 @@ a, a:hover {
     color: var(--link-color);
 }
 
-h1, h2, h3, h4, p {
+h1, h2, h3, p {
     margin-bottom: 0.5em;
 }
 
@@ -25,6 +24,12 @@ h2 {
 
 h3 {
     margin-top: 1em;
+}
+
+h4, h5, h6 {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 1em 0 0.5em;
 }
 
 ul {
@@ -58,9 +63,25 @@ code {
     font-size: var(--font-system-code-size);
 }
 
+pre {
+    background-color: var(--code-text-color-bg);
+    padding: 1em;
+    margin: 1em 0;
+    overflow-x: auto;
+}
+
+pre code,
+body pre code.hljs {
+    padding: 0;
+    background: none;
+}
+
 iframe {
     display: block;
     width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
     margin: 1em 0;
 }
 
@@ -76,6 +97,7 @@ aside h4 {
     background-color: var(--panel-title-color-bg);
     padding: 1em;
     font-size: 100%;
+    font-weight: normal;
     margin: 0;
 }
 
@@ -95,7 +117,6 @@ blockquote {
     border-left: 10px solid var(--blockquote-border-color);
     margin: 1.5em 0 1em 0.5em;
     padding: 0.5em 10px;
-    quotes: "\201C""\201D""\2018""\2019";
     color: var(--text-color-mute);
     font-size: 90%;
 }
@@ -106,5 +127,33 @@ cite {
 }
 
 table {
-    margin-bottom: 1em;
+    border-collapse: collapse;
+    margin: 1em 0;
+    width: 100%;
+}
+
+th, td {
+    padding: 0.4em 0.75em;
+    text-align: left;
+    border-bottom: 1px solid hsl(0, 0%, 85%);
+}
+
+th {
+    border-bottom: 2px solid var(--border-color);
+}
+
+figure {
+    margin: 1.5em 0;
+    text-align: center;
+}
+
+figcaption {
+    color: var(--text-color-mute);
+    font-size: 0.9rem;
+    margin-top: 0.5em;
+}
+
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
 }
